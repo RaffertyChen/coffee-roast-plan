@@ -30,7 +30,23 @@ A small roaster gets café orders in a hand-typed Excel sheet and online orders 
 
 ```
 pip install -r requirements.txt
-python roast_plan.py
+python roast_plan.py --week 2026-12-07
+```
+
+`--week` takes any date in the week (Monday to Sunday). Leave it out to use the last full week.
+
+By default the script reads `data/wholesale_orders_wk<week number>.xlsx` and `data/shopify_orders_export.csv`, and saves `roast_plan.xlsx`. To use other files:
+
+```
+python roast_plan.py --week 2026-12-14 --wholesale orders.xlsx --shopify orders_export.csv --out plan_wk51.xlsx
+```
+
+Run `python roast_plan.py --help` for every option.
+
+## Tests
+
+```
+pytest
 ```
 
 ## Built with
