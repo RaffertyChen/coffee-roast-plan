@@ -19,12 +19,20 @@ A small roaster gets café orders in a hand-typed Excel sheet and online orders 
 
 ## Results (week of 7 to 13 Dec 2026)
 
-- The sheet's TOTAL said ___ kg. The real wholesale orders were ___ kg.
-- Coffee to roast this week: ___ kg
-- Short on green beans: ___
-- ___ problems found, ___ questions for the owner
+- The sheet's TOTAL said 154.5 kg. The real wholesale orders were 110.5 kg, so the TOTAL was 44 kg too high.
+- Coffee to roast this week: 161.25 kg (110.5 kg wholesale + 50.75 kg online)
+- Short on green beans: Ethiopia Yirgacheffe, by 7.4 kg (needs 17.4 kg, only 10 kg in stock)
+- 20 problems found, 7 questions for the owner
 
-<!-- Add a screenshot of the Roast Plan tab here -->
+### Roast Plan tab
+
+![Roast Plan tab](images/roast-plan.png)
+
+### Problems Found tab
+
+Each problem the script found is listed with what it did about it, so the owner can check. "Ask owner? Yes" marks the ones only a person can answer.
+
+![Problems Found tab](images/problems-found.png)
 
 ## Run it
 
