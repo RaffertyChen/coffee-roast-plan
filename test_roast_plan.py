@@ -102,6 +102,15 @@ def test_sample_week_numbers():
     assert (problems["Ask owner?"] == "Yes").sum() == 7
 
 
+def test_blank_quantity_is_described_in_plain_words():
+    problems = run_week(SAMPLE_WEEK)["Problems Found"].set_index("Row / Order")
+
+    # row 8 has an empty Qty cell, row 39 says "TBC"
+    assert problems.loc["Row 8", "Problem"] == "Quantity is blank"
+    assert problems.loc["Row 39", "Problem"] == "'TBC' is not a valid quantity"
+    assert not problems["Problem"].str.contains("nan").any()
+
+
 def test_another_week_only_counts_that_weeks_orders():
     report = run_week(date(2026, 11, 30))
     plan = report["Roast Plan"].set_index("Coffee")

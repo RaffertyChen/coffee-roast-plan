@@ -188,11 +188,13 @@ def clean_wholesale(path, monday, customers, problems):
 
     df["kg"] = df["qty"].apply(to_kg)
     for _, row in df[df["kg"].isna()].iterrows():
+        # an empty cell is read as "nan", which means nothing to the owner
+        blank = pd.isna(row["qty"]) or str(row["qty"]).strip() == ""
         add_problem(
             problems,
             "Wholesale",
             f"Row {row['excel_row']}",
-            f"'{row['qty']}' is not a valid quantity",
+            "Quantity is blank" if blank else f"'{row['qty']}' is not a valid quantity",
             "Not counted",
             "Yes",
         )
